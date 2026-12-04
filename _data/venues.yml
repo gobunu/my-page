@@ -21,3 +21,11 @@
 "NeurIPS":
   url: https://neurips.cc/
   color: "oklch(0.80 0.090 175)"
+
+"ECCV":
+  url: https://eccv.ecva.net/
+  color: "oklch(0.82 0.090 125)"
+
+"ACM MM":
+  url: https://www.acmmm.org/
+  color: "oklch(0.82 0.090 335)"
