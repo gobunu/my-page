@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-publications",
           title: "publications",
-          description: "Publications grouped by year and ordered by release time.",
+          description: "Publications grouped by year, with preprints first and accepted papers ordered by acceptance date.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
