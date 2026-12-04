@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Released the code and pretrained models for **[BRACE](https://github.com/ZZH-qwq/BRACE)** (NeurIPS 2026).
+Released the code and pretrained models for **BRACE** (NeurIPS 2026).

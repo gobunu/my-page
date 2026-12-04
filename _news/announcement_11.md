@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Released the **[Bricker](https://huggingface.co/datasets/ZZH-qwq/Bricker)** dataset for bracketed RAW flicker-banding removal.
+Released the **Bricker** dataset for bracketed RAW flicker-banding removal.

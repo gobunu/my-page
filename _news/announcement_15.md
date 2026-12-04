@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Paper accepted at **ACM MM 2026**: _[HonestFace: Towards Honest Face Restoration with One-Step Diffusion Model](https://arxiv.org/abs/2505.18469)_.
+Paper accepted at **ACM MM 2026**: _HonestFace: Towards Honest Face Restoration with One-Step Diffusion Model_.
