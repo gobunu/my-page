@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="HAODiff: Human-Aware One-Step Diffusion via Dual-Prompt Guidance">
+  <meta property="og:title" content="[NeurIPS 2025] HAODiff" />
+  <meta property="og:description" content="Human-Aware One-Step Diffusion via Dual-Prompt Guidance" />
+  <meta property="og:url" content="https://gobunu.github.io/HAODiff/" />
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/images/haodiff.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+
+  <meta name="twitter:title" content="[NeurIPS 2025] HAODiff">
+  <meta name="twitter:description" content="Human-Aware One-Step Diffusion via Dual-Prompt Guidance">
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/your_twitter_banner_image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="human restoration, diffusion model, deep learning, computer vision">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>[NeurIPS 2025] HAODiff</title>
+  <link rel="icon" type="image/x-icon" href="static/images/HAODiff-logo.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="static/js/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="canonical" href="https://www.juegong.cn/HAODiff/">
+</head>
+
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <button id="theme-toggle" class="button is-small is-light">
+    <span class="icon"><i class="fas fa-moon"></i></span>
+  </button>
+
+  <svg id="cursor-trail"></svg>
+
+  <div id="loading" style="display: none;">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <button id="back-to-top" class="button is-primary is-rounded" style="position: fixed; bottom: 20px; right: 20px; display: none; z-index: 99;">
+    <span class="icon">
+      <i class="fas fa-arrow-up"></i>
+    </span>
+  </button>
+
+  <!-- 顶部 Logo 与 HAODiff 艺术字 -->
+
+
+  <section class="hero has-particles">
+    <canvas id="hero-particles"></canvas>
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+          <div class="haodiff-topbar">
+            <div class="haodiff-topbar-inner">
+              <img src="static/images/HAODiff-LOGO-day-combined.png" alt="HAODiff Logo" class="haodiff-logo-combined haodiff-logo-day">
+              <img src="static/images/HAODiff-LOGO-night-combined.png" alt="HAODiff Logo" class="haodiff-logo-combined haodiff-logo-night">
+            </div>
+          </div>
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">HAODiff: Human-Aware One-Step Diffusion via Dual-Prompt Guidance</h1>
+            <div class="is-size-5 publication-authors">
+              <!-- Paper authors -->
+              <span class="author-block">
+                <a href="https://github.com/gobunu" target="_blank">Jue Gong<sup>1</sup></a><sup>*</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/frakenation" target="_blank">Tingyu Yang<sup>1</sup></a><sup>*</sup>,</span>
+              <span class="author-block">
+                <a href="https://github.com/jkwang28" target="_blank">Jingkai Wang<sup>1</sup></a>,</span>
+              <span class="author-block">
+                <a href="https://zhengchen1999.github.io/" target="_blank">Zheng Chen<sup>1</sup></a>,</span>
+              <br />
+              <span class="author-block">Xing Liu<sup>2</sup>,</span>
+              <span class="author-block">Hong Gu<sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="http://yulunzhang.com/" target="_blank">Yulun Zhang<sup>1</sup></a><sup>&dagger;</sup>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=yDEavdMAAAAJ" target="_blank">Xiaokang Yang<sup>1</sup></a>.</span>
+            </div>
+
+            <div class="is-size-5 publication-institutions">
+              <!-- Institutions -->
+              <span class="institution-block">
+                <sup>1</sup>Shanghai Jiao Tong University,
+                <sup>2</sup>vivo Mobile Communication Co., Ltd
+              </span>
+              <span class="eql-cntrb">
+                <small><br><sup>*</sup>Indicates Equal Contribution. </small> <small><sup>&dagger;</sup>Indicates
+                  Corresponding Authors. </small>
+              </span>
+            </div>
+
+            <hr class="is-divider" style="width: 75%; margin: 1.5rem auto;">
+
+            <div class="is-size-3 publication-details has-text-centered">
+              <a href="https://nips.cc/virtual/2025/loc/san-diego/poster/118246" target="_blank">NeurIPS 2025</a>
+            </div>
+
+            <hr class="is-divider" style="width: 75%; margin: 1.5rem auto;">
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- Paper PDF link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2505.19742" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+                <!-- ArXiv abstract link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2505.19742" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+
+                <!-- Supplementary PDF link -->
+                <span class="link-block">
+                  <a href="https://github.com/gobunu/HAODiff/releases/download/Paper/supp.pdf" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Supplementary</span>
+                  </a>
+                </span>
+
+                <!-- Github link -->
+                <span class="link-block">
+                  <a href="https://github.com/gobunu/HAODiff" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+              </div>
+
+              <!-- <div class="publication-links">
+                <!-- Visual Results link -->
+              <!-- <span class="link-block">
+                  <a href="https://drive.google.com/drive/folders/1-Mfy8XHG55Bc19gAXqNaNitO0GEx7O1r?usp=drive_link" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-images"></i>
+                  </span>
+                  <span>Visual Results</span>
+                  </a>
+                </span> -->
+
+              <!-- Pretrained Models link -->
+              <!-- <span class="link-block">
+                  <a href="https://drive.google.com/drive/folders/1hoHAG2yoLltloQ0SYv-QLxwk9Y8ZnTnH?usp=drive_link" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-archive"></i>
+                  </span>
+                  <span>Pretrained Models</span>
+                  </a>
+                </span>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Image Comparison Section -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Human Body Restoration</h2>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-one-third">
+          <!-- <div style="width:300px;height:300px;overflow:hidden;border:0px">
+            <div style="width:300px;height:480px;margin:-76px 0px 0px -30px;">
+              <iframe src="https://imgsli.com/MzIxNTU3" width="360" height="400" scrolling="no" allow="fullscreen" style="border: none;"></iframe>
+            </div>
+          </div> -->
+          <div class="image-comparer" data-before="static/images/val_1_input.jpg" data-after="static/images/val_1_ours.jpg" data-title="Sample 1">
+            <img class="image-after" alt="After">
+            <img class="image-before" alt="Before">
+            <div class="slider-line">
+              <div class="slider-button"></div>
+            </div>
+            <div class="labels">
+              <span class="label">Input</span>
+              <span class="label">HAODiff</span>
+            </div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <!-- <div style="width:300px;height:300px;overflow:hidden;border:0px">
+            <div style="width:300px;height:480px;margin:-76px 0px 0px -30px;">
+              <iframe src="https://imgsli.com/MzIxNTcz" width="360" height="400" scrolling="no" allow="fullscreen" style="border: none;"></iframe>
+            </div>
+          </div> -->
+          <div class="image-comparer" data-before="static/images/mpii_1_input.jpg" data-after="static/images/mpii_1_ours.jpg" data-title="Sample 2">
+            <img class="image-after" alt="After">
+            <img class="image-before" alt="Before">
+            <div class="slider-line">
+              <div class="slider-button"></div>
+            </div>
+            <div class="labels">
+              <span class="label">Input</span>
+              <span class="label">HAODiff</span>
+            </div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <!-- <div style="width:300px;height:300px;overflow:hidden;border:0px">
+            <div style="width:300px;height:480px;margin:-76px 0px 0px -30px;">
+              <iframe src="https://imgsli.com/MzIxNjU2" width="360" height="400" scrolling="no" allow="fullscreen" style="border: none;"></iframe>
+            </div>
+          </div> -->
+          <div class="image-comparer" data-before="static/images/test_2_input.jpg" data-after="static/images/test_2_ours.jpg" data-title="Sample 3">
+            <img class="image-after" alt="After">
+            <img class="image-before" alt="Before">
+            <div class="slider-line">
+              <div class="slider-button"></div>
+            </div>
+            <div class="labels">
+              <span class="label">Input</span>
+              <span class="label">HAODiff</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End New Image Comparison Section -->
+
+  <!-- Paper abstract -->
+  <section class="section hero">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Human-centered images often suffer from severe generic degradation during transmission and are prone to human motion blur (HMB), making restoration challenging. Existing research lacks sufficient focus on these issues, as both problems often coexist in practice. To address this, we design a degradation pipeline that simulates the coexistence of HMB and generic noise, generating synthetic degraded data to train our proposed HAODiff, a human-aware one-step diffusion. Specifically, we propose a triple-branch dual-prompt guidance (DPG), which leverages high-quality images, residual noise (LQ minus HQ), and HMB segmentation masks as training targets. It produces a positive-negative prompt pair for classifier-free guidance (CFG) in a single diffusion step. The resulting adaptive dual prompts let HAODiff exploit CFG more effectively, boosting robustness against diverse degradations. For fair evaluation, we introduce MPII-Test, a benchmark rich in combined noise and HMB cases. Extensive experiments show that our HAODiff surpasses existing state-of-the-art (SOTA) methods in terms of both quantitative metrics and visual quality on synthetic and real-world datasets, including our introduced MPII-Test.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End paper abstract -->
+
+  <!-- Method Section-->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-five-sixths">
+          <h2 class="title is-3 has-text-left">Method</h2>
+          <figure>
+            <img data-src="static/images/HAODiff_pipeline.jpg" alt="Degradation pipeline overview of HAODiff"
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            <figcaption class="title is-5">Degradation pipeline overview of HAODiff</figcaption>
+          </figure>
+          <figure style="margin-top: 1.5rem;">
+            <img data-src="static/images/HAODiff_model.jpg" alt="Model structure of HAODiff"
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+            <figcaption class="title is-5">Model structure of our HAODiff</figcaption>
+          </figure>
+          <div class="content has-text-justified" style="margin-top: 1rem;">
+            <p>
+              We propose <strong>HAODiff</strong>, a human-aware one-step diffusion model for human body restoration. The degradation pipeline simulates the coexistence of human motion blur and generic noise to build synthetic training pairs. A triple-branch dual-prompt guidance (DPG) is designed, which uses high-quality images, residual noise (LQ minus HQ), and HMB segmentation masks as supervision signals to learn adaptive positive and negative prompts. These prompts are then used within classifier-free guidance in a single diffusion step, enabling HAODiff to robustly handle diverse degradations while preserving human details.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Method Section-->
+
+  <!-- Results Section -->
+  <section class="section hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-left">
+          <div class="column is-five-sixths">
+            <h2 class="title is-3">Results</h2>
+            <details>
+              <summary class="title is-5">Quantitative Comparisons (click to expand)</summary>
+              <div class="content">
+                <ul>
+                  <li class="title is-6">Results in Table 1 on synthetic PERSONA-Val dataset from main paper. </li>
+                </ul>
+                <p class="has-text-centered">
+                  <img data-src="static/images/tab_1.jpg"
+                       src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                </p>
+                <ul>
+                  <li class="title is-6">Results in Table 2 on real-world PERSONA-Test and MPII-Test datasets from main paper. </li>
+                </ul>
+                <p class="has-text-centered">
+                  <img data-src="static/images/tab_2.jpg"
+                       src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                </p>
+              </div>
+            </details>
+            <details open>
+              <summary class="title is-5">Visual Comparisons (click to expand)</summary>
+              <div class="content">
+                <ul>
+                  <li class="title is-6">Results in Figure 5 on synthetic PERSONA-Val dataset from main paper. </li>
+                </ul>
+                <p class="has-text-centered">
+                  <img data-src="static/images/fig5-main.jpg"
+                       src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                </p>
+                <ul>
+                  <li class="title is-6">Results in Figure 6 on real-world PERSONA-Test and MPII-Test datasets from main paper. </li>
+                </ul>
+                <p class="has-text-centered">
+                  <img data-src="static/images/fig6-main.jpg"
+                       src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                </p>
+
+                <details open>
+                  <summary class="title is-5" style="margin-left: 2rem;">More Comparisons on fabric patterns and textures...</summary>
+                  <div class="content" style="margin-left: 2rem;">
+                    <p class="has-text-centered">
+                        <img data-src="static/images/fig4-supp.jpg"
+                           src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    </p>
+                  </div>
+                  <div style="margin-bottom: 2px;"></div>
+                </details>
+
+                <details>
+                     <summary class="title is-5" style="margin-left: 2rem;">More Comparisons on PERSONA-Val dataset...</summary>
+                  <div class="content" style="margin-left: 2rem;">
+                    <p class="has-text-centered">
+                      <img data-src="static/images/fig5-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                      <img data-src="static/images/fig6-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    </p>
+                  </div>
+                </details>
+                   <details>
+                     <summary class="title is-5" style="margin-left: 2rem;">More Comparisons on real-world PERSONA-Test and MPII-Test datasets...</summary>
+                     <div class="content" style="margin-left: 2rem;">
+                    <p class="has-text-centered">
+                      <img data-src="static/images/fig7-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                      <img data-src="static/images/fig8-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                      <img data-src="static/images/fig9-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                      <img data-src="static/images/fig10-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    </p>
+                     </div>
+                   </details>
+                   <details>
+                     <summary class="title is-5" style="margin-left: 2rem;">More Comparisons on challenge tasks...</summary>
+                     <div class="content" style="margin-left: 2rem;">
+                    <p class="has-text-centered">
+                      <img data-src="static/images/fig11-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                      <img data-src="static/images/fig12-supp.jpg"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                    </p>
+                     </div>
+                   </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Results Section -->
+
+  <!-- Video Section -->
+  <!-- <section class="section hero is-small is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-left">
+      <div class="column is-five-sixths">
+        <h2 class="title is-3">Video</h2>
+        <div id="intro-video" class="video-container">
+          <div class="item item-video-demo">
+            <video poster="" id="demoVideo" controls muted loop width="100%">
+              <source src="static/videos/Demo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+  <!-- End Video Section
+
+<!-- Slide Section -->
+  <!-- <section class="section hero is-small is-light">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-left">
+        <div class="column is-five-sixths">
+          <h2 class="title">Slide</h2>
+          <iframe src="static/pdfs/Slide.pdf" width="100%" height="550"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+  <!-- End Slide Section -->
+
+  <!-- Poster Section (TBD for HAODiff) -->
+
+  <!-- BibTeX citation -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-left">
+        <div class="column is-five-sixths">
+          <h2 class="title">BibTeX</h2>
+          <div id="bibtex-block" style="position: relative;">
+            <button id="copy-bibtex-btn"
+                    class="button is-small is-link"
+                    style="position:absolute; top:0; right:0;">
+              Copy
+            </button>
+            <pre style="background-color: #ffffff; overflow-x: auto; white-space: pre-wrap;">
+<code>@inproceedings{gong2025haodiff,
+    title={{HAODiff}: Human-Aware One-Step Diffusion via Dual-Prompt Guidance},
+    author={Gong, Jue and Yang, Tingyu and Wang, Jingkai and Chen, Zheng and Liu, Xing and Gu, Hong and Liu, Yutong and Zhang, Yulun and Yang, Xiaokang},
+    booktitle={NeurIPS},
+    year={2025}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End BibTeX citation -->
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                target="_blank">Academic Project Page Template</a> which was adopted from the <a
+                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the
+              footer. <br> This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Statcounter tracking code -->
+
+  <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+  <!-- End of Statcounter Code -->
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('copy-bibtex-btn');
+    if (!btn) return;
+
+    btn.addEventListener('click', function () {
+      var code = document.querySelector('#bibtex-block code');
+      if (!code) return;
+      var text = code.innerText || code.textContent;
+
+      function showCopied() {
+        var oldText = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = oldText; }, 1500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied);
+      } else {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(textarea);
+        showCopied();
+      }
+    });
+  });
+  </script>
+
+</body>
+
+</html>
