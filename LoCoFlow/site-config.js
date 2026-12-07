@@ -8,13 +8,10 @@ window.LOCOFLOW_CONFIG = {
     code: "",
     models: ""
   },
-  citation: `@misc{gong2026locoflow,
-  title={LoCoFlow: Global Context-Guided Generative Flow Model for High-Resolution Local Motion Deblurring},
+  citation: `@article{gong2026locoflow,
+  title={{LoCoFlow}: Global Context-Guided Generative Flow Model for High-Resolution Local Motion Deblurring},
   author={Gong, Jue and Zhou, Zihan and Wang, Jingkai and Chen, Zheng and Zhang, Yuqian and Lu, Yang and Feng, Chaoyu and Zou, Dongqing and Zhang, Yulun},
-  year={2026},
-  eprint={2612.06871},
-  archivePrefix={arXiv},
-  primaryClass={cs.CV},
-  url={https://arxiv.org/abs/2612.06871}
+  journal={arXiv preprint 2612.06871},
+  year={2026}
 }`
 };

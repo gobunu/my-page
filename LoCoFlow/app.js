@@ -67,6 +67,9 @@
     function updateSlider() {
       const value = Number(range.value);
       comparer.style.setProperty("--split", value + "%");
+      comparer.querySelector(".image-before").style.clip = "auto";
+      comparer.querySelector(".image-before").style.clipPath = `inset(0 ${100 - value}% 0 0)`;
+      comparer.querySelector(".slider-line").style.left = value + "%";
       range.setAttribute("aria-valuetext", `${value}% input, ${100 - value}% LoCoFlow`);
     }
     range.addEventListener("input", updateSlider);
@@ -82,6 +85,7 @@
     link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
     link.removeAttribute("aria-disabled"); link.removeAttribute("tabindex");
     if (link.dataset.resource === "models") byId("models-link").hidden = false;
+    if (link.dataset.resource === "supplementary") byId("supplementary-link").hidden = false;
   });
   const citation = typeof config.citation === "string" ? config.citation.trim() : "";
   const copy = byId("copy-bibtex-btn");

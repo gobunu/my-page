@@ -33,7 +33,7 @@
 .example-dataset{margin-top:.7rem;color:#5b6370;font-size:.95rem;font-weight:700}
 .image-comparer{--split:50%;width:100%;max-width:300px;height:auto;aspect-ratio:5/4;margin:0 auto .85rem;isolation:isolate}
 .image-comparer img{width:100%;height:100%;object-fit:fill;pointer-events:none}
-.image-before{clip:auto;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.image-before{clip:auto;clip-path:inset(0 50% 0 0)}
 .slider-line{left:var(--split);transform:translateX(-50%);pointer-events:none}
 .labels{pointer-events:none;bottom:9px;left:8px;right:8px}
 .image-comparer .label{margin:0;font-size:.72rem;line-height:1.1;padding:5px 8px}
