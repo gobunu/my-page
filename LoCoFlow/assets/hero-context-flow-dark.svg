@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 580" preserveAspectRatio="xMidYMid slice" fill="none">
+  <title>Abstract global-to-local restoration flow</title>
+  <desc>Soft directional motion traces transition toward a sparse, sharp local token field. A clear central region is reserved for the project title.</desc>
+  <defs>
+    <radialGradient id="washLeft" cx="0" cy="0" r="1" gradientTransform="translate(0 235) scale(370 330)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F3446" stop-opacity=".76"/><stop offset="1" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="washRight" cx="0" cy="0" r="1" gradientTransform="translate(1440 272) scale(380 330)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#203847" stop-opacity=".72"/><stop offset="1" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leftFlow" x1="0" y1="210" x2="480" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C6C7C" stop-opacity=".52"/><stop offset=".53" stop-color="#3D596D" stop-opacity=".43"/><stop offset="1" stop-color="#0B1120" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="leftThin" x1="0" y1="0" x2="370" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C6B7D" stop-opacity=".64"/><stop offset="1" stop-color="#0B1120" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rightFlow" x1="975" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1120" stop-opacity="0"/><stop offset=".60" stop-color="#3B5B6D" stop-opacity=".40"/><stop offset="1" stop-color="#4F6C7C" stop-opacity=".52"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#293C4A"/><stop offset="1" stop-color="#374F5E"/>
+    </linearGradient>
+    <linearGradient id="focus" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#304655"/><stop offset="1" stop-color="#40596A"/>
+    </linearGradient>
+    <filter id="motion" x="-40%" y="-30%" width="180%" height="160%">
+      <feGaussianBlur stdDeviation="10 2.3"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4 1.4"/>
+    </filter>
+    <linearGradient id="fadeWhite" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1120" stop-opacity=".02"/><stop offset=".24" stop-color="#0B1120" stop-opacity=".65"/><stop offset=".43" stop-color="#0B1120" stop-opacity=".98"/><stop offset=".57" stop-color="#0B1120" stop-opacity=".98"/><stop offset=".76" stop-color="#0B1120" stop-opacity=".65"/><stop offset="1" stop-color="#0B1120" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="580" fill="#0B1120"/>
+  <rect width="1440" height="580" fill="url(#washLeft)"/>
+  <rect width="1440" height="580" fill="url(#washRight)"/>
+
+  <!-- Soft, direction-dependent traces on the degraded side. -->
+  <g filter="url(#motion)">
+    <g transform="translate(-47 145) rotate(-12 150 145)" opacity=".56">
+      <rect x="14" y="12" width="222" height="14" rx="7" fill="#3B5262"/>
+      <rect x="31" y="44" width="170" height="20" rx="10" fill="#304B5D"/>
+      <rect x="0" y="84" width="253" height="24" rx="12" fill="#486476"/>
+      <rect x="50" y="129" width="225" height="18" rx="9" fill="#374F5E"/>
+      <rect x="6" y="168" width="190" height="27" rx="13.5" fill="#3A5567"/>
+      <rect x="58" y="220" width="226" height="18" rx="9" fill="#2B4252"/>
+    </g>
+  </g>
+  <path d="M-85 102C32 113 45 281 171 338C259 378 332 351 461 301" stroke="url(#leftFlow)" stroke-width="25" stroke-linecap="round" filter="url(#soft)"/>
+  <path d="M-55 143C56 156 84 300 181 343C260 377 333 351 449 312" stroke="url(#leftFlow)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-48 181C54 196 87 326 183 369C255 401 340 363 434 328" stroke="url(#leftThin)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-52 73C89 112 101 249 186 287C259 320 321 320 410 296" stroke="url(#leftThin)" stroke-width="2" stroke-linecap="round" opacity=".48"/>
+
+  <!-- Crisp image-token field on the selected local side. -->
+  <g transform="translate(1145 107) rotate(8 140 170)">
+    <rect x="7" y="3" width="305" height="332" rx="26" fill="#162635" fill-opacity=".60" stroke="#324B5D" stroke-opacity=".62" stroke-width="2"/>
+    <g fill="url(#tile)" stroke="#304A5B" stroke-width="1">
+      <rect x="30" y="28" width="55" height="55" rx="8" opacity=".63"/><rect x="96" y="28" width="55" height="55" rx="8" opacity=".77"/><rect x="162" y="28" width="55" height="55" rx="8" opacity=".60"/><rect x="228" y="28" width="55" height="55" rx="8" opacity=".72"/>
+      <rect x="30" y="94" width="55" height="55" rx="8" opacity=".48"/><rect x="96" y="94" width="55" height="55" rx="8" opacity=".67"/><rect x="228" y="94" width="55" height="55" rx="8" opacity=".64"/>
+      <rect x="30" y="160" width="55" height="55" rx="8" opacity=".57"/><rect x="96" y="160" width="55" height="55" rx="8" opacity=".77"/><rect x="228" y="160" width="55" height="55" rx="8" opacity=".54"/>
+      <rect x="30" y="226" width="55" height="55" rx="8" opacity=".48"/><rect x="96" y="226" width="55" height="55" rx="8" opacity=".61"/><rect x="162" y="226" width="55" height="55" rx="8" opacity=".71"/><rect x="228" y="226" width="55" height="55" rx="8" opacity=".60"/>
+    </g>
+    <rect x="161" y="92" width="57" height="123" rx="8" fill="url(#focus)" stroke="#527183" stroke-width="1.6" opacity=".85"/>
+    <g stroke="#647B89" stroke-width="1.7" stroke-linecap="round" opacity=".72">
+      <path d="M177 109v89M188 109v89M199 109v89"/>
+      <path d="M171 121h39M171 142h39M171 163h39M171 184h39"/>
+    </g>
+    <path d="M152 116V86h31m43 0h14v30m0 76v30h-31m-57 0v-30" stroke="#5D7B8B" stroke-width="3" stroke-linecap="round" opacity=".82"/>
+  </g>
+
+  <!-- A light continuous flow field, restricted to non-text margins. -->
+  <path d="M985 329C1091 367 1196 378 1283 316C1368 255 1417 154 1502 153" stroke="url(#rightFlow)" stroke-width="18" stroke-linecap="round" opacity=".57"/>
+  <path d="M1002 347C1105 377 1191 386 1289 331C1389 275 1430 181 1500 181" stroke="url(#rightFlow)" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+
+  <!-- Fine traces at the upper edges, with a clean central reading area. -->
+  <g stroke="#30485B" stroke-width="1.1" opacity=".42">
+    <path d="M-10 40C115 47 178 84 265 104"/><path d="M-10 51C105 58 167 95 258 114"/>
+    <path d="M1177 52c89 25 181 24 274-6"/><path d="M1197 63c84 23 171 20 254-9"/>
+  </g>
+  <rect width="1440" height="580" fill="url(#fadeWhite)"/>
+</svg>
