@@ -1,12 +1,22 @@
 ---
-layout: cv
+layout: academic
 permalink: /cv/
-title: CV
+title: Education and service
+description: Education, research and academic service of Jue Gong at Shanghai Jiao Tong University.
 nav: false
-nav_order: 5
-cv_pdf: /assets/pdf/example_pdf.pdf # you can also use external links here
-cv_format: rendercv # options: rendercv, jsonresume
-description: This is a description of the page. You can modify it in '_pages/cv.md'. You can also change or remove the top pdf download button.
-toc:
-  sidebar: left
 ---
+
+<div class="resources" markdown="1">
+
+**{{ site.first_name }} {{ site.last_name }}**<br>
+School of Computer Science, Shanghai Jiao Tong University
+
+{% include education.md %}
+
+## Research
+
+See [research projects]({{ '/projects/' | relative_url }}) and [publications]({{ '/publications/' | relative_url }}).
+
+{% include service.md %}
+
+</div>

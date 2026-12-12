@@ -1,7 +1,4 @@
-{% include publication_year_styles.liquid %}
-
-<p>* indicates equal contribution and † indicates corresponding author.</p>
-
+<p class="legend"><span>* Equal contribution</span> <span>† Corresponding author</span></p>
 <div class="publications">
   {% bibliography --group_by year --sort_by sortkey --order descending %}
 </div>

@@ -1,18 +1,11 @@
 ---
-layout: page
+layout: academic
 permalink: /publications/
-title: publications
-description: Publications grouped by year, with preprints first and accepted papers ordered by acceptance date.
+title: Publications
+description: Papers by Jue Gong, grouped by year. Preprints appear first, followed by peer-reviewed papers in order of acceptance.
 nav: true
-nav_order: 2
+nav_order: 3
 ---
 
 {% include bib_search.liquid %}
-
-<p>* indicates equal contribution and † indicates corresponding author.</p>
-
-{% include publication_year_styles.liquid %}
-
-<div class="publications">
-  {% bibliography --group_by year --sort_by sortkey --order descending %}
-</div>
+{% include selected_papers.liquid %}

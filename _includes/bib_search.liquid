@@ -1,4 +1,27 @@
 {% if site.bib_search %}
-  <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter">
+  <form class="filters" role="search" hidden>
+    <label class="query">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+      </svg>
+      <input
+        type="search"
+        id="bibsearch"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="Search titles, authors, venues…"
+        aria-label="Search publications"
+      >
+    </label>
+    <select name="year" aria-label="Year">
+      <option value="">All years</option>
+    </select>
+    <select name="resource" aria-label="Resource">
+      <option value="">All papers</option>
+      <option value="project">With project page</option>
+      <option value="code">With repository</option>
+    </select>
+    <button type="reset">Reset</button>
+    <output aria-live="polite"></output>
+  </form>
 {% endif %}

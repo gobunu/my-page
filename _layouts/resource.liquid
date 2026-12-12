@@ -1,0 +1,12 @@
+---
+---
+<strong>{{ site.data.resource_names[entry.key] | default: entry.title }}</strong>
+{% if entry.arxiv -%}
+  <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+{%- endif %}
+{% if entry.website -%}
+  <a href="{{ entry.website | remove_first: site.url }}">Project</a>
+{%- endif %}
+{% if entry.code -%}
+  <a href="{{ entry.code }}">Repository</a>
+{%- endif %}

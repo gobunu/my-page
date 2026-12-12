@@ -1,42 +1,22 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
+nav: true
+nav_order: 1
 subtitle: <a href="https://www.cs.sjtu.edu.cn/">School of Computer Science</a>, <a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a>
-
 profile:
-  align: right
   image: jue-gong-profile.jpg
-  image_circular: false
-  more_info: >
-    <p><strong>Research:</strong> Computer Vision</p>
-    <p>Image Restoration · One-Step Diffusion</p>
-    <p>Human / Face Restoration · JPEG Artifact Removal</p>
-    <p>Shanghai, China</p>
-
+  location: Shanghai, China
 selected_papers: true
 social: true
-
 announcements:
   enabled: true
   scrollable: true
-
-latest_posts:
-  enabled: false
 ---
 
-I am with the School of Computer Science at Shanghai Jiao Tong University. My research focuses on computer vision, especially image restoration, efficient diffusion models, and human-centric restoration tasks such as face and body restoration.
+I work on **image restoration** in computer vision. My research focuses on efficient one-step diffusion models for restoring faces and human bodies. I study how generative priors can recover fine details while preserving a person’s identity and appearance.
 
-My recent work centers on one-step diffusion for faithful and efficient restoration, including face restoration, face fill-light enhancement, human body restoration, motion-aware degradation modeling, and semantic-oriented JPEG artifact removal. A complete publication list is available on the [publications]({{ '/publications/' | relative_url }}) page, including recent arXiv preprints.
+My other interests include modeling motion blur, controlling fill light in portraits, and using semantic information to remove JPEG artifacts.
 
-Education:
-
-- 2022-2026: B.Eng. in Biomedical Engineering, Shanghai Jiao Tong University
-- 2026-2031: Direct Ph.D. track, advised by Prof. [Yulun Zhang](https://yulunzhang.com/), School of Computer Science, Shanghai Jiao Tong University
-
-Research interests:
-
-- One-step diffusion models for efficient restoration
-- Human body and face restoration, including face fill-light enhancement
-- JPEG artifact removal and degradation modeling
-- Faithful restoration with stronger generative priors
+{% include education.md %}

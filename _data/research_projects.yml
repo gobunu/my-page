@@ -1,0 +1,27 @@
+- name: LoCoFlow
+  id: locoflow
+  topic: Local motion deblurring
+  venue: Preprint · 2026
+  url: /LoCoFlow/
+  description: Detect blurred regions in a high-resolution image and use context from the full scene to restore local details in one step.
+
+- name: CloserFace
+  id: closerface
+  topic: Portrait restoration
+  venue: Preprint · 2026
+  url: https://gobunu.github.io/CloserFace/
+  description: Recover textures lost in processed portraits, with or without a reference image. The AfarFace benchmark pairs smartphone captures with high-quality targets.
+
+- name: Light Up Your Face
+  id: light
+  topic: Face fill lighting
+  venue: ICML 2026
+  url: /Light-Up-Your-Face/
+  description: Control the position and color of virtual fill light while preserving the background and the original scene lighting.
+
+- name: HAODiff
+  id: haodiff
+  topic: Human body restoration
+  venue: NeurIPS 2025
+  url: /HAODiff/
+  description: Restore people affected by both motion blur and image degradation using positive and negative prompts in a single diffusion step.

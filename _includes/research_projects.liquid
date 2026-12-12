@@ -1,0 +1,27 @@
+<div class="projects{% if include.compact %} compact{% endif %}">
+  {% for project in site.data.research_projects %}
+    <a href="{{ project.url | relative_url }}" class="project">
+      <span class="art {{ project.id }}" aria-hidden="true">
+        {% case project.id %}
+          {% when 'locoflow' %}
+            <img src="{{ '/LoCoFlow/assets/locoflow-lockup.svg' | relative_url }}" alt="">
+          {% when 'closerface' %}
+            <img src="{{ '/assets/research/closerface.svg' | relative_url }}" alt="">
+            <img src="{{ '/assets/research/closerface-type.svg' | relative_url }}" alt="">
+          {% when 'light' %}
+            <img src="{{ '/Light-Up-Your-Face/apple-touch-icon.png' | relative_url }}" alt=""> Light Up Your Face
+          {% when 'haodiff' %}
+            <img src="{{ '/HAODiff/static/images/logo-day.webp' | relative_url }}" alt="">
+        {% endcase %}
+      </span>
+      <span class="project-text">
+        <span class="project-name">{{ project.name }}</span>
+        <span class="topic">{{ project.topic }}</span>
+        {% unless include.compact -%}
+          <span class="project-summary">{{ project.description }}</span>
+        {%- endunless %}
+        <span class="venue">{{ project.venue }}</span>
+      </span>
+    </a>
+  {% endfor %}
+</div>
