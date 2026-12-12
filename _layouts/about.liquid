@@ -46,7 +46,7 @@ layout: academic
             {% assign image_base = portrait | remove: '.jpg' | relative_url %}
             <source
               type="image/webp"
-              sizes="(max-width: 640px) 25vw, 246px"
+              sizes="(max-width: 640px) 29vw, 244px"
               srcset="{% for size in site.imagemagick.widths %}{{ image_base }}-{{ size }}.webp {{ size }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
             >
           {% endif %}
