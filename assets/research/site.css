@@ -400,9 +400,11 @@ main:focus {
   background: #eaf3fb;
 }
 .art.haodiff img {
-  width: 62%;
+  width: 74%;
   max-height: none;
   height: auto;
+  /* Center the visible artwork within the asymmetric padding of the 720 × 354 logo. */
+  transform: translate(2.2%, 12%);
 }
 .project-text {
   display: flex;
