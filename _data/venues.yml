@@ -1,31 +1,31 @@
 "AAAI":
   url: https://aaai.org/conference/aaai/
-  color: "oklch(0.82 0.090 245)"
+  hue: 215
 
 "arXiv":
   url: https://arxiv.org/
-  color: "oklch(0.82 0.088 28)"
+  hue: 28
 
 "CVPR":
   url: https://cvpr.thecvf.com/
-  color: "oklch(0.80 0.100 285)"
+  hue: 293
 
 "CVPRW":
   url: https://cvpr.thecvf.com/Conferences/2026/Workshops
-  color: "oklch(0.82 0.088 260)"
+  hue: 260
 
 "ICML":
   url: https://icml.cc/
-  color: "oklch(0.83 0.105 70)"
+  hue: 76
 
 "NeurIPS":
   url: https://neurips.cc/
-  color: "oklch(0.80 0.090 175)"
+  hue: 172
 
 "ECCV":
   url: https://eccv.ecva.net/
-  color: "oklch(0.82 0.090 125)"
+  hue: 125
 
 "ACM MM":
   url: https://www.acmmm.org/
-  color: "oklch(0.82 0.090 335)"
+  hue: 339

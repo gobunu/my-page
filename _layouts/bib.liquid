@@ -4,28 +4,14 @@
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
-        {%- if site.data.venues[entry.abbr] -%}
-          {% assign venue_style = null %}
-          {% assign venue_color = site.data.venues[entry.abbr].color %}
-          {% assign venue_text_color = site.data.venues[entry.abbr].text_color | default: '#22324a' %}
-          {% if venue_color != blank %}
-            {% capture venue_style %}style="background-color:{{ venue_color }}; color:{{ venue_text_color }}; border:1px solid color-mix(in srgb, currentColor 16%, transparent); box-shadow:0 4px 12px rgba(20, 32, 52, 0.08); filter:none; font-weight:700; letter-spacing:0;"{% endcapture %}
-          {%- endif -%}
-          <abbr
-            class="badge rounded w-100"
-            {% if venue_style %}
-              {{ venue_style }}
-            {% endif -%}
-          >
-            {% if site.data.venues[entry.abbr].url %}
-              <a href="{{ site.data.venues[entry.abbr].url }}" style="color: inherit">{{ entry.abbr }}</a>
-            {% else %}
-              <div>{{- entry.abbr -}}</div>
-            {% endif %}
-          </abbr>
-        {% else %}
-          <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
-        {% endif %}
+        {% assign venue = site.data.venues[entry.abbr] %}
+        <abbr class="venue-badge" style="--venue-hue: {{ venue.hue | default: 245 }}">
+          {% if venue.url %}
+            <a href="{{ venue.url }}">{{ entry.abbr }}</a>
+          {% else %}
+            {{ entry.abbr }}
+          {% endif %}
+        </abbr>
       {% endif %}
       {% if entry.preview %}
         {% if entry.preview contains '://' %}

@@ -492,18 +492,35 @@ main:focus {
   border-top: 1px solid var(--line);
   padding: 1.35rem 0;
 }
+.publications {
+  --venue-width: 5.5rem;
+}
 .publications .row {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: var(--venue-width) minmax(0, 1fr);
   gap: 1.2rem;
 }
-.publications abbr {
-  display: inline-block;
+.publications .venue-badge {
+  display: block;
+  width: var(--venue-width);
   text-align: center;
-  padding: 0.24rem 0.64rem;
-  border-radius: 0.36rem;
-  font-size: 0.8rem;
-  line-height: 1.25;
+  white-space: nowrap;
+  border-radius: 0.32rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 2;
+  background-color: var(--soft);
+  color: var(--ink);
+}
+@supports (color: light-dark(white, black)) {
+  .publications .venue-badge {
+    background-color: light-dark(oklch(0.935 0.032 var(--venue-hue)), oklch(0.307 0.034 var(--venue-hue)));
+    color: light-dark(oklch(0.39 0.062 var(--venue-hue)), oklch(0.855 0.057 var(--venue-hue)));
+  }
+}
+.publications .venue-badge a {
+  display: block;
+  color: inherit;
 }
 .publications .title {
   font-weight: 550;
@@ -707,9 +724,6 @@ main:focus {
   }
   .about-hero {
     column-gap: 4%;
-  }
-  .publications .row {
-    grid-template-columns: 6rem minmax(0, 1fr);
   }
 }
 @media (max-width: 760px) {
