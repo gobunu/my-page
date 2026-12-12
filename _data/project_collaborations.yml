@@ -1,0 +1,26 @@
+# Joint projects with standalone project pages. Keys match papers.bib and resource_names.yml.
+- key: wang2025osdface
+  topic: One-step face restoration
+  venue: CVPR 2025
+  url: https://www.jingkaiwang.com/OSDFace/
+
+- key: wang2026honestface
+  topic: Faithful face restoration
+  venue: ACM MM 2026
+  url: https://www.jingkaiwang.com/HonestFace/
+
+- key: wang2026strsr
+  topic: Real-world super-resolution
+  venue: ECCV 2026
+  url: https://www.jingkaiwang.com/StrSR/
+
+- key: zhou2026bricker
+  short_name: BRACE
+  topic: Flicker banding removal in RAW images
+  venue: NeurIPS 2026
+  url: https://zzh-qwq.github.io/BRACE/
+
+- key: chen2026hihaze
+  topic: High-resolution image dehazing
+  venue: Preprint · 2026
+  url: https://zheng-chen.cn/Hihaze/

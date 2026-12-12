@@ -194,3 +194,26 @@
   filters.hidden = false;
   loadQuery();
 })();
+
+(() => {
+  // Keep wheel, touch and keyboard scrolling native.
+  const list = document.querySelector(".about-page .news [role=region]");
+  if (!list) return;
+  // Fit whole rows under the original CSS height cap. The entire history stays in the table.
+  const table = list.querySelector("table");
+  function fit() {
+    const cap = parseFloat(getComputedStyle(list).maxHeight);
+    const base = table.getBoundingClientRect().top;
+    let height = 0;
+    for (const entry of table.rows) {
+      const edge = entry.getBoundingClientRect().bottom - base;
+      if (edge > cap) break;
+      height = edge;
+    }
+    list.style.setProperty("--complete-news", height ? Math.ceil(height) + "px" : "auto");
+  }
+  if (table && "ResizeObserver" in window) {
+    new ResizeObserver(fit).observe(table);
+    fit();
+  }
+})();

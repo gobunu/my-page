@@ -286,3 +286,20 @@ body:not(.dark-theme) .publication-header-body[data-hero-variant="gif"]::before 
     display: none;
   }
 }
+
+@media (max-width: 820px) {
+  body[data-paper="locoflow"] .paper-head.publication-header-body .hero-motion-side-left {
+    object-position: 14% center;
+  }
+  body[data-paper="locoflow"] .paper-head.publication-header-body .hero-motion-side-right {
+    object-position: 86% center;
+  }
+  body[data-paper="locoflow"]:not(.dark-theme) .paper-head.publication-header-body[data-hero-variant="sequence"] {
+    background-size: 100% 100%;
+  }
+  body[data-paper="locoflow"].dark-theme .paper-head.publication-header-body {
+    background-position:
+      center,
+      10% center;
+  }
+}

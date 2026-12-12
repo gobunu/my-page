@@ -25,3 +25,25 @@
     </a>
   {% endfor %}
 </div>
+
+{% if site.data.project_collaborations.size > 0 %}
+  <section class="collaborations{% if include.compact %} collaboration-links{% endif %}" aria-labelledby="collaboration-title">
+    {% if include.compact %}
+      <h3 id="collaboration-title">Collaborations</h3>
+    {% else %}
+      <h2 id="collaboration-title">Collaborations</h2>
+    {% endif %}
+    <ul>
+      {% for work in site.data.project_collaborations %}
+        {% assign name = work.short_name | default: site.data.resource_names[work.key] %}
+        <li>
+          <a href="{{ work.url | escape }}">{{ name | escape }}</a>
+          {% unless include.compact %}
+            <span>{{ work.topic | escape }}</span>
+            <span class="collaboration-venue">{{ work.venue | escape }}</span>
+          {% endunless %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

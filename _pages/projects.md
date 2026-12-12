@@ -9,4 +9,4 @@ nav_order: 2
 
 {% include research_projects.liquid %}
 
-<p>For the complete list of papers, including collaborative work, see <a href="{{ '/publications/' | relative_url }}">Publications →</a></p>
+<p>For the full list of papers, see <a href="{{ '/publications/' | relative_url }}">Publications →</a></p>
