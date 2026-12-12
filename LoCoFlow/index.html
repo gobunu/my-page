@@ -1,228 +1,407 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LoCoFlow: Global Context-Guided Generative Flow Model for High-Resolution Local Motion Deblurring">
-  <meta property="og:title" content="LoCoFlow">
-  <meta property="og:description" content="Global Context-Guided Generative Flow Model for High-Resolution Local Motion Deblurring">
-  <meta property="og:image" content="assets/paper/main_figure_7.jpg">
-  <meta property="og:type" content="website">
-  <title>LoCoFlow</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/locoflow.css">
-  <script src="site-config.js" defer></script>
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="scroll-progress" aria-hidden="true"></div>
-  <button id="theme-toggle" class="button is-small is-light" type="button" aria-label="Switch to dark theme" title="Switch theme">
-    <span class="icon" id="theme-icon" aria-hidden="true">☾</span>
-  </button>
-  <button id="back-to-top" class="button is-primary is-rounded" type="button" aria-label="Back to top" hidden>
-    <span class="icon" aria-hidden="true">↑</span>
-  </button>
-
-  <!-- Same academic project-page header as the HAODiff project page. -->
-  <section class="hero">
-    <div class="hero-body publication-header-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <div class="project-wordmark" aria-hidden="true"><img class="project-logo project-logo-light" src="assets/locoflow-lockup.svg" width="458" height="128" alt=""><img class="project-logo project-logo-dark" src="assets/locoflow-lockup-dark.svg" width="458" height="128" alt=""></div>
-            <h1 class="title is-1 publication-title"><span class="publication-title-line">LoCoFlow: Global Context-Guided Generative Flow Model</span> <span class="publication-title-line">for High-Resolution Local Motion Deblurring</span></h1>
-
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><a href="https://github.com/gobunu" target="_blank" rel="noopener">Jue Gong<sup>1</sup></a><sup>*</sup>,</span>
-              <span class="author-block"><a href="https://github.com/littletoilet" target="_blank" rel="noopener">Zihan Zhou<sup>1</sup></a><sup>*</sup>,</span>
-              <span class="author-block"><a href="https://github.com/jkwang28" target="_blank" rel="noopener">Jingkai Wang<sup>1</sup></a>,</span>
-              <span class="author-block"><a href="https://zhengchen1999.github.io/" target="_blank" rel="noopener">Zheng Chen<sup>1</sup></a>,</span>
-              <span class="author-block">Yuqian Zhang<sup>2</sup>,</span><br class="author-break">
-              <span class="author-block">Yang Lu<sup>2</sup>,</span>
-              <span class="author-block">Chaoyu Feng<sup>2</sup>,</span>
-              <span class="author-block">Dongqing Zou<sup>2</sup>,</span>
-              <span class="author-block"><a href="https://yulunzhang.com/" target="_blank" rel="noopener">Yulun Zhang<sup>1</sup></a><sup>&dagger;</sup></span>
-            </div>
-            <div class="is-size-5 publication-institutions">
-              <span class="institution-block"><sup>1</sup> Shanghai Jiao Tong University, &nbsp;<sup>2</sup> Xiaomi Corporation</span>
-              <span class="eql-cntrb"><small><br><sup>*</sup> Indicates Equal Contribution. &nbsp;<sup>&dagger;</sup> Indicates Corresponding Author.</small></span>
-            </div>
-
-            <p class="publication-tagline">One-step local motion deblurring guided by full-image context.</p>
-            <hr class="is-divider publication-divider">
-            <div class="publication-links" aria-label="Project links">
-              <span class="link-block"><a data-resource="paper" aria-disabled="true" tabindex="-1" class="external-link button is-normal is-rounded is-dark"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M8 12h8M8 16h8"/></svg></span><span>Paper</span></a></span>
-              <span class="link-block"><a data-resource="arxiv" aria-disabled="true" tabindex="-1" class="external-link button is-normal is-rounded is-dark"><span class="icon arxiv-icon" aria-hidden="true">X</span><span>arXiv</span></a></span>
-              <span class="link-block" id="supplementary-link" hidden><a data-resource="supplementary" aria-disabled="true" tabindex="-1" class="external-link button is-normal is-rounded is-dark"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M8 12h8M8 16h8"/></svg></span><span>Supplementary</span></a></span>
-              <span class="link-block" id="models-link" hidden><a data-resource="models" aria-disabled="true" tabindex="-1" class="external-link button is-normal is-rounded is-dark"><span>Models</span></a></span>
-            </div>
-          </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LoCoFlow | High-Resolution Local Motion Deblurring</title>
+    <meta name="description" content="One-step local motion deblurring in high-resolution images, guided by context from the entire scene." />
+    <link rel="canonical" href="https://www.juegong.cn/LoCoFlow/" />
+    <meta property="og:title" content="LoCoFlow | High-Resolution Local Motion Deblurring" />
+    <meta property="og:description" content="One-step local motion deblurring in high-resolution images, guided by context from the entire scene." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.juegong.cn/LoCoFlow/" />
+    <meta property="og:image" content="https://www.juegong.cn/LoCoFlow/assets/paper/main_figure_7.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.juegong.cn/LoCoFlow/assets/paper/main_figure_7.jpg" />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preload" href="../assets/research/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/research/paper.css" />
+    <link rel="stylesheet" href="static/css/locoflow.css" />
+    <script src="../assets/research/paper.js"></script>
+    <script src="site-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body data-paper="locoflow">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="paper-nav" aria-label="Project">
+      <div class="paper-nav-inner">
+        <a class="home-link" href="../"><span aria-hidden="true">←</span> Jue Gong</a>
+        <div class="paper-links">
+          <a href="#gallery" class="examples-link">Examples</a>
+          <a href="#abstract" class="abstract-link">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#bibtex">Cite</a>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Dark mode" hidden>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </g>
+          </svg>
+        </button>
+      </div>
+      <div id="scroll-progress" aria-hidden="true"></div>
+    </nav>
+    <button id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+    <header class="paper-head publication-header-body">
+      <div class="hero-inner">
+        <div class="wordmark" aria-hidden="true">
+          <img alt="" class="project-logo project-logo-light" height="128" src="assets/locoflow-lockup.svg" width="458" /><img
+            alt=""
+            class="project-logo project-logo-dark"
+            height="128"
+            src="assets/locoflow-lockup-dark.svg"
+            width="458"
+          />
+        </div>
+        <h1>
+          <span class="publication-title-line">LoCoFlow: Global Context-Guided Generative Flow Model</span>
+          <span class="publication-title-line">for High-Resolution Local Motion Deblurring</span>
+        </h1>
+        <div class="authors">
+          <span class="author-block"
+            ><a href="https://github.com/gobunu" rel="noopener" target="_blank" rel="noopener">Jue Gong<sup>1</sup></a
+            ><sup>*</sup>,</span
+          >
+          <span class="author-block"
+            ><a href="https://github.com/littletoilet" rel="noopener" target="_blank" rel="noopener">Zihan Zhou<sup>1</sup></a
+            ><sup>*</sup>,</span
+          >
+          <span class="author-block"
+            ><a href="https://github.com/jkwang28" rel="noopener" target="_blank" rel="noopener">Jingkai Wang<sup>1</sup></a
+            >,</span
+          >
+          <span class="author-block"
+            ><a href="https://zhengchen1999.github.io/" rel="noopener" target="_blank" rel="noopener">Zheng Chen<sup>1</sup></a
+            >,</span
+          >
+          <span class="author-block">Yuqian Zhang<sup>2</sup>,</span><br class="author-break" />
+          <span class="author-block">Yang Lu<sup>2</sup>,</span>
+          <span class="author-block">Chaoyu Feng<sup>2</sup>,</span>
+          <span class="author-block">Dongqing Zou<sup>2</sup>,</span>
+          <span class="author-block"
+            ><a href="https://yulunzhang.com/" rel="noopener" target="_blank" rel="noopener">Yulun Zhang<sup>1</sup></a
+            ><sup>†</sup></span
+          >
+        </div>
+        <p class="affiliation">
+          <span><sup>1</sup> Shanghai Jiao Tong University</span> <span><sup>2</sup> Xiaomi Corporation</span>
+        </p>
+        <p class="author-notes">* Equal contribution &nbsp; † Corresponding author</p>
+        <p class="tagline">One-step local motion deblurring guided by full-image context.</p>
+        <div class="actions" aria-label="Project links">
+          <a class="button" data-resource="paper" href="https://arxiv.org/pdf/2612.06871" target="_blank" rel="noopener noreferrer">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 2H5v20h14V7zM14 2v5h5M8 12h8m-8 4h8" />
+            </svg>
+            Paper</a
+          >
+          <a class="button" data-resource="arxiv" href="https://arxiv.org/abs/2612.06871" target="_blank" rel="noopener noreferrer">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 3l13 18M4 18l6-7M14 8l5-5" />
+            </svg>
+            arXiv</a
+          >
+          <a class="button" id="supplementary-link" data-resource="supplementary" target="_blank" rel="noopener noreferrer" hidden>Supplementary</a>
+          <a class="button" data-resource="code" target="_blank" rel="noopener noreferrer" hidden>Code</a>
+          <a class="button" id="models-link" data-resource="models" target="_blank" rel="noopener noreferrer" hidden>Models</a>
         </div>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <main id="main">
-  <!-- Three-column image comparison, matching the existing project template. -->
-  <section class="section hero is-light" id="gallery">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Local Motion Deblurring</h2>
-      <p class="has-text-centered example-instructions">Drag the sliders to compare blurry inputs with LoCoFlow results.</p>
-      <div class="columns is-centered has-text-centered example-columns">
-        <div class="column is-one-third example-column">
-          <div class="image-comparer" style="--split:50%;">
-            <img class="image-after" src="assets/samples/relo_dog/display_ours.png" width="430" height="344" alt="LoCoFlow restored ReLoBlur detail.">
-            <img class="image-before" src="assets/samples/relo_dog/display_blur.png" width="430" height="344" alt="Blurry ReLoBlur input detail.">
-            <div class="slider-line" aria-hidden="true"><div class="slider-button"></div></div>
-            <div class="labels"><span class="label">Input</span><span class="label">LoCoFlow</span></div>
-            <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="ReLoBlur input and restoration comparison">
+    <main id="main">
+      <section class="band" id="gallery">
+        <div class="container">
+          <h2>Local Motion Deblurring</h2>
+          <p class="example-instructions">Drag the divider to compare blurry inputs with LoCoFlow results.</p>
+          <div class="example-columns">
+            <div class="example-column">
+              <div class="image-comparer">
+                <img
+                  class="image-after"
+                  src="assets/samples/relo_dog/display_ours.png"
+                  width="430"
+                  height="344"
+                  alt="LoCoFlow restored ReLoBlur detail."
+                />
+                <img class="image-before" src="assets/samples/relo_dog/display_blur.png" width="430" height="344" alt="ReLoBlur input" />
+                <div class="slider-line" aria-hidden="true"><div class="slider-button"></div></div>
+                <div class="labels" aria-hidden="true"><span class="label">Input</span><span class="label">LoCoFlow</span></div>
+                <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="ReLoBlur input and LoCoFlow comparison" />
+              </div>
+              <p class="example-dataset">ReLoBlur</p>
+            </div>
+            <div class="example-column">
+              <div class="image-comparer">
+                <img
+                  class="image-after"
+                  src="assets/samples/omo_shoe/display_ours.png"
+                  width="340"
+                  height="272"
+                  alt="LoCoFlow restored OMoBlur detail."
+                />
+                <img class="image-before" src="assets/samples/omo_shoe/display_blur.png" width="340" height="272" alt="OMoBlur input" />
+                <div class="slider-line" aria-hidden="true"><div class="slider-button"></div></div>
+                <div class="labels" aria-hidden="true"><span class="label">Input</span><span class="label">LoCoFlow</span></div>
+                <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="OMoBlur input and LoCoFlow comparison" />
+              </div>
+              <p class="example-dataset">OMoBlur</p>
+            </div>
+            <div class="example-column">
+              <div class="image-comparer">
+                <img
+                  class="image-after"
+                  src="assets/samples/real_cat/display_ours.png"
+                  width="405"
+                  height="324"
+                  alt="LoCoFlow restored Real-world detail."
+                />
+                <img class="image-before" src="assets/samples/real_cat/display_blur.png" width="405" height="324" alt="Real-world input" />
+                <div class="slider-line" aria-hidden="true"><div class="slider-button"></div></div>
+                <div class="labels" aria-hidden="true"><span class="label">Input</span><span class="label">LoCoFlow</span></div>
+                <input class="comparison-range" type="range" min="0" max="100" value="43" aria-label="Real-world input and LoCoFlow comparison" />
+              </div>
+              <p class="example-dataset">Real-world</p>
+            </div>
           </div>
-          <p class="example-dataset">ReLoBlur</p>
         </div>
-        <div class="column is-one-third example-column">
-          <div class="image-comparer" style="--split:50%;">
-            <img class="image-after" src="assets/samples/omo_shoe/display_ours.png" width="340" height="272" alt="LoCoFlow restored OMoBlur detail.">
-            <img class="image-before" src="assets/samples/omo_shoe/display_blur.png" width="340" height="272" alt="Blurry OMoBlur input detail.">
-            <div class="slider-line" aria-hidden="true"><div class="slider-button"></div></div>
-            <div class="labels"><span class="label">Input</span><span class="label">LoCoFlow</span></div>
-            <input class="comparison-range" type="range" min="0" max="100" value="50" aria-label="OMoBlur input and restoration comparison">
-          </div>
-          <p class="example-dataset">OMoBlur</p>
-        </div>
-        <div class="column is-one-third example-column">
-          <div class="image-comparer" style="--split:43%;">
-            <img class="image-after" src="assets/samples/real_cat/display_ours.png" width="405" height="324" alt="LoCoFlow restored Real-world detail.">
-            <img class="image-before" src="assets/samples/real_cat/display_blur.png" width="405" height="324" alt="Blurry Real-world input detail.">
-            <div class="slider-line" aria-hidden="true"><div class="slider-button"></div></div>
-            <div class="labels"><span class="label">Input</span><span class="label">LoCoFlow</span></div>
-            <input class="comparison-range" type="range" min="0" max="100" value="43" aria-label="Real-world input and restoration comparison">
-          </div>
-          <p class="example-dataset">Real-world</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section hero" id="abstract">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>Local motion blur suppresses fine textures and weakens object boundaries. To reconstruct missing details, pretrained generative models offer rich priors, but full-image multi-step inference is computationally expensive at high resolutions. We therefore propose <strong>LoCoFlow</strong>, a one-step generative framework built on a pretrained flow model for high-resolution local motion deblurring (LMD). It obtains blur localization and contextual representations through a shallow restoration prefix applied to the full image. The model uses localization results to concentrate generative computation on blurry regions. To retrieve full-image context for detail reconstruction, we design a global context aggregator (GCA) that uses local visual queries and predefined text queries. Moreover, assessing residual blur remains challenging, as general-purpose image quality metrics lack explicit sensitivity to blur. We propose deep edge probability divergence (DEPD), a blur-sensitive metric that assesses edge consistency through the Kullback–Leibler (KL) divergence between deep edge probabilities of sharp and restored images. Experiments show that LoCoFlow improves image quality metrics and visual quality on real-world LMD datasets and supports high-resolution restoration. DEPD is sensitive to blur severity and agrees well with human judgments.</p>
+      <section class="section" id="abstract">
+        <div class="container">
+          <h2>Abstract</h2>
+          <div>
+            <p>
+              Local motion blur suppresses fine textures and weakens object boundaries. To reconstruct missing details, pretrained generative models
+              offer rich priors, but full-image multi-step inference is computationally expensive at high resolutions.
+            </p>
+            <p>
+              We therefore propose <strong>LoCoFlow</strong>, a one-step generative framework built on a pretrained flow model for high-resolution
+              local motion deblurring (LMD). It obtains blur localization and contextual representations through a shallow restoration prefix applied
+              to the full image. The model uses localization results to concentrate generative computation on blurry regions. To retrieve full-image
+              context for detail reconstruction, we design a global context aggregator (GCA) that uses local visual queries and predefined text
+              queries.
+            </p>
+            <p>
+              Moreover, assessing residual blur remains challenging, as general-purpose image quality metrics lack explicit sensitivity to blur. We
+              propose deep edge probability divergence (DEPD), a blur-sensitive metric that assesses edge consistency through the Kullback–Leibler
+              (KL) divergence between deep edge probabilities of sharp and restored images. Experiments show that LoCoFlow improves image quality
+              metrics and visual quality on real-world LMD datasets and supports high-resolution restoration. DEPD is sensitive to blur severity and
+              agrees well with human judgments.
+            </p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section hero is-light" id="method">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-five-sixths">
-          <h2 class="title is-3 has-text-left">Method</h2>
+      <section class="section soft" id="method">
+        <div class="container">
+          <h2>Method</h2>
           <figure class="paper-figure">
-            <a href="assets/figures/framework.png" target="_blank" rel="noopener">
-              <img src="assets/figures/framework.png" width="2100" height="933" loading="lazy" alt="Two-stage training framework and global context aggregator of LoCoFlow.">
-            </a>
-            <figcaption class="title is-5">Overview of LoCoFlow</figcaption>
+            <a class="paper-image" href="assets/figures/framework.png" target="_blank" rel="noopener" title="Enlarge figure"
+              ><img
+                src="assets/figures/framework.png"
+                width="2100"
+                height="933"
+                loading="lazy"
+                decoding="async"
+                alt="Two-stage training framework and global context aggregator of LoCoFlow."
+            /></a>
+            <figcaption>Overview of LoCoFlow</figcaption>
           </figure>
           <div class="content has-text-justified method-description">
-            <p>LoCoFlow decouples full-image context extraction and blur localization from the main generative computation. In Stage 1, the model jointly learns restoration and blur localization, with a segmentation head after the second dual-stream block. In Stage 2, the frozen shallow prefix provides a blur mask and full-image features. Our global context aggregator (GCA) retrieves structural and texture information using local visual queries and fixed text queries to guide one-step restoration on selected tokens.</p>
+            <p>
+              LoCoFlow decouples full-image context extraction and blur localization from the main generative computation. In Stage 1, the model
+              jointly learns restoration and blur localization, with a segmentation head after the second dual-stream block. In Stage 2, the frozen
+              shallow prefix provides a blur mask and full-image features. Our global context aggregator (GCA) retrieves structural and texture
+              information using local visual queries and fixed text queries to guide one-step restoration on selected tokens.
+            </p>
           </div>
 
           <details class="method-detail">
-            <summary class="title is-5 has-text-left">Mask-Adaptive Window Inference</summary>
+            <summary>Mask-Adaptive Window Inference</summary>
             <div class="content">
               <figure class="paper-figure">
-                <a href="assets/figures/window_inference.png" target="_blank" rel="noopener">
-                  <img src="assets/figures/window_inference.png" width="1450" height="817" loading="lazy" alt="Paper illustration comparing sliding-window and mask-adaptive inference.">
-                </a>
-                <figcaption class="figure-caption">Predicted blur masks guide window selection, concentrating the main restoration computation on local blurry regions.</figcaption>
+                <a class="paper-image" href="assets/figures/window_inference.png" target="_blank" rel="noopener" title="Enlarge figure"
+                  ><img
+                    src="assets/figures/window_inference.png"
+                    width="1450"
+                    height="817"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Paper illustration comparing sliding-window and mask-adaptive inference."
+                /></a>
+                <figcaption class="figure-caption">
+                  Predicted blur masks guide window selection, concentrating the main restoration computation on local blurry regions.
+                </figcaption>
               </figure>
             </div>
           </details>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section hero is-small" id="results">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-left">
-          <div class="column is-five-sixths">
-            <h2 class="title is-3">Results</h2>
-            <div class="content has-text-justified">
-              <p>LoCoFlow is evaluated on ReLoBlur (395 test pairs) and OMoBlur (1,354 test pairs). It recovers fine textures and object contours, with improved perceptual quality and edge consistency. Additional real-world examples demonstrate high-resolution local motion restoration.</p>
+      <section class="section" id="results">
+        <div class="container">
+          <h2>Results</h2>
+          <div>
+            <p>
+              LoCoFlow is evaluated on ReLoBlur (395 test pairs) and OMoBlur (1,354 test pairs). It recovers fine textures and object contours, with
+              improved perceptual quality and edge consistency. Additional real-world examples demonstrate high-resolution local motion restoration.
+            </p>
+          </div>
+          <details>
+            <summary>Quantitative Comparisons</summary>
+            <div class="content">
+              <p class="figure-caption">Quantitative comparison on ReLoBlur and OMoBlur (main paper).</p>
+              <p>
+                <a class="paper-image" href="assets/paper/main_table_1.png" target="_blank" rel="noopener" title="Enlarge figure"
+                  ><img
+                    src="assets/paper/main_table_1.png"
+                    width="1694"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Main-paper quantitative results."
+                /></a>
+              </p>
+              <p>
+                <a class="paper-image" href="assets/paper/main_figure_2.png" target="_blank" rel="noopener" title="Enlarge figure"
+                  ><img
+                    class="radar-figure"
+                    src="assets/paper/main_figure_2.png"
+                    width="1021"
+                    height="992"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Main-paper quantitative comparison summary."
+                /></a>
+              </p>
             </div>
-            <details>
-              <summary class="title is-5">Quantitative Comparisons (click to expand)</summary>
-              <div class="content">
-                <ul><li class="title is-6">Quantitative comparison on ReLoBlur and OMoBlur (main paper).</li></ul>
-                <p class="has-text-centered"><a href="assets/paper/main_table_1.png" target="_blank" rel="noopener"><img src="assets/paper/main_table_1.png" width="1694" height="640" loading="lazy" alt="Main-paper quantitative results."></a></p>
-                <p class="has-text-centered"><a href="assets/paper/main_figure_2.png" target="_blank" rel="noopener"><img class="radar-figure" src="assets/paper/main_figure_2.png" width="1021" height="992" loading="lazy" alt="Main-paper quantitative comparison summary."></a></p>
-              </div>
-            </details>
-            <details open>
-              <summary class="title is-5">Visual Comparisons (click to expand)</summary>
-              <div class="content">
-                <ul><li class="title is-6">Qualitative results on ReLoBlur, OMoBlur and real-world photographs (main paper).</li></ul>
-                <p class="has-text-centered"><a href="assets/paper/main_figure_7.jpg" target="_blank" rel="noopener"><img src="assets/paper/main_figure_7.jpg" width="1694" height="1054" loading="lazy" alt="Main-paper qualitative comparison figure."></a></p>
-              </div>
-            </details>
-            <details id="depd-validation">
-              <summary class="title is-5">DEPD Evaluation (click to expand)</summary>
-              <div class="content">
-                <ul><li class="title is-6">Comparison of edge probability and KL divergence maps.</li></ul>
-                <p class="has-text-centered"><a href="assets/figures/edge_probability_divergence.png" target="_blank" rel="noopener"><img src="assets/figures/edge_probability_divergence.png" width="1550" height="1085" loading="lazy" alt="Paper figure comparing sharp, blurry and restored images, their edge probabilities, and KL maps."></a></p>
-                <ul><li class="title is-6">Human preference agreement and blur ordering accuracy.</li></ul>
-                <p class="has-text-centered"><a href="assets/paper/main_table_2.png" target="_blank" rel="noopener"><img src="assets/paper/main_table_2.png" width="1021" height="874" loading="lazy" alt="Human agreement and blur-ordering experiment."></a></p>
-              </div>
-            </details>
-            <details>
-              <summary class="title is-5">Extended Quantitative Comparisons (Supplementary)</summary>
-              <div class="content">
-                <p class="has-text-centered"><a href="assets/paper/supp_table_1.png" target="_blank" rel="noopener"><img src="assets/paper/supp_table_1.png" width="1694" height="1250" loading="lazy" alt="Extended benchmark results."></a></p>
-              </div>
-            </details>
-          </div>
+          </details>
+          <details open>
+            <summary>Visual Comparisons</summary>
+            <div class="content">
+              <p class="figure-caption">Qualitative results on ReLoBlur, OMoBlur and real-world photographs (main paper).</p>
+              <p>
+                <a class="paper-image" href="assets/paper/main_figure_7.jpg" target="_blank" rel="noopener" title="Enlarge figure"
+                  ><img
+                    src="assets/paper/main_figure_7.jpg"
+                    width="1694"
+                    height="1054"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Main-paper qualitative comparison figure."
+                /></a>
+              </p>
+            </div>
+          </details>
+          <details id="depd-validation">
+            <summary>DEPD Evaluation</summary>
+            <div class="content">
+              <p class="figure-caption">Comparison of edge probability and KL divergence maps.</p>
+              <p>
+                <a class="paper-image" href="assets/figures/edge_probability_divergence.png" target="_blank" rel="noopener" title="Enlarge figure"
+                  ><img
+                    src="assets/figures/edge_probability_divergence.png"
+                    width="1550"
+                    height="1085"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Paper figure comparing sharp, blurry and restored images, their edge probabilities, and KL maps."
+                /></a>
+              </p>
+              <p class="figure-caption">Human preference agreement and blur ordering accuracy.</p>
+              <p>
+                <a class="paper-image" href="assets/paper/main_table_2.png" target="_blank" rel="noopener" title="Enlarge figure"
+                  ><img
+                    src="assets/paper/main_table_2.png"
+                    width="1021"
+                    height="874"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Human agreement and blur-ordering experiment."
+                /></a>
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Extended Quantitative Comparisons (Supplementary)</summary>
+            <div class="content">
+              <p>
+                <a class="paper-image" href="assets/paper/supp_table_1.png" target="_blank" rel="noopener" title="Enlarge figure"
+                  ><img
+                    src="assets/paper/supp_table_1.png"
+                    width="1694"
+                    height="1250"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Extended benchmark results."
+                /></a>
+              </p>
+            </div>
+          </details>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section hero is-light" id="bibtex">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-left">
-        <div class="column is-five-sixths">
-          <h2 class="title">BibTeX</h2>
-          <div id="bibtex-block">
-            <button id="copy-bibtex-btn" type="button" class="button is-small is-link" disabled>Copy</button>
-            <pre><code id="bibtex-code">TBD</code></pre>
+      <section class="section soft" id="bibtex">
+        <div class="container">
+          <h2>BibTeX</h2>
+          <div class="bibtex-wrap" id="bibtex-block">
+            <button type="button" class="copy" id="copy-bibtex-btn" aria-live="polite" title="Copy BibTeX" hidden>Copy</button>
+            <pre id="citation"><code id="bibtex-code">@article{gong2026locoflow,
+  title={{LoCoFlow}: Global Context-Guided Generative Flow Model for High-Resolution Local Motion Deblurring},
+  author={Gong, Jue and Zhou, Zihan and Wang, Jingkai and Chen, Zheng and Zhang, Yuqian and Lu, Yang and Feng, Chaoyu and Zou, Dongqing and Zhang, Yulun},
+  journal={arXiv preprint 2612.06871},
+  year={2026}
+}</code></pre>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="has-text-centered visitor-section">
-            <a href="https://mapmyvisitors.com/web/1c9xt" title="Visit tracker" target="_blank" rel="noopener noreferrer"><img id="visitor-map-image" src="https://mapmyvisitors.com/map.png?d=_LN6-ZSjm_8p6utXRsDMi8LWhjyVu3u7Pmhh-O37Cd8&amp;cl=ffffff" alt="LoCoFlow visitor map and visit count"></a>
-          </div>
-          <div class="content template-credit">
-            <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, adapted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>. The website template is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. <a href="image-credits.html" target="_blank" rel="noopener">Image credits</a>.</p>
-          </div>
-        </div>
+    <footer>
+      <div class="visitor-map">
+        <a href="https://mapmyvisitors.com/web/1c9xt" rel="noopener noreferrer" target="_blank" title="Visit tracker"
+          ><img
+            alt="LoCoFlow visitor map and visit count"
+            id="visitor-map-image"
+            src="https://mapmyvisitors.com/map.png?d=_LN6-ZSjm_8p6utXRsDMi8LWhjyVu3u7Pmhh-O37Cd8&amp;cl=ffffff"
+        /></a>
       </div>
-    </div>
-  </footer>
-</body>
+      <p>
+        This page was built using the
+        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" rel="noopener" target="_blank">Academic Project Page Template</a>,
+        adapted from <a href="https://nerfies.github.io" rel="noopener" target="_blank">Nerfies</a>. The website template is licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license" target="_blank">CC BY-SA 4.0</a>.
+        <a href="image-credits.html" rel="noopener" target="_blank">Image credits</a>.
+      </p>
+    </footer>
+  <div class="font-notice">Set in <a href="../assets/research/fonts/HarmonyOS-LICENSE.txt">HarmonyOS Sans</a> and IBM Plex Sans.</div>
+  </body>
 </html>
