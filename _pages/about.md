@@ -7,7 +7,6 @@ nav_order: 1
 subtitle: <a href="https://www.cs.sjtu.edu.cn/">School of Computer Science</a>, <a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a>
 profile:
   image: jue-gong-profile.jpg
-  location: Shanghai, China
 selected_papers: true
 social: true
 announcements:
