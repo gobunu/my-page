@@ -469,7 +469,7 @@ main:focus {
 }
 .collaborations:not(.collaboration-links) li {
   display: grid;
-  grid-template-columns: 22% 1fr auto;
+  grid-template-columns: 22% 1fr 6.25rem;
   align-items: baseline;
   gap: 0.2rem 0.9rem;
   border-top: 1px solid var(--line);
@@ -490,13 +490,13 @@ main:focus {
   }
 }
 .collaboration-venue {
-  text-align: right;
+  text-align: left;
   color: var(--subtle);
   font-size: 0.89rem;
 }
 @media (max-width: 760px) {
   .collaborations:not(.collaboration-links) li {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 6.25rem;
   }
   .collaboration-venue {
     grid-area: 1 / 2;
